@@ -1,0 +1,16 @@
+{% extends 'studio/base.html' %}
+{% block title %}{{ course.title }} · {% block super %}{% endblock %}{% endblock %}
+{% block content %}
+  <h2>{{ course.title }}</h2>
+  <p>{% if course.price == 0 %}免费
+    {% else %}¥ {{ course.price|floatformat:2 }}{% endif %}
+    · {{ course.student_count }} 名学员</p>
+  <ul>
+  {% for ch in course.chapters %}
+    <li>第 {{ forloop.counter }} 章 {{ ch }}</li>
+  {% empty %}
+    <li>还没有章节</li>
+  {% endfor %}
+  </ul>
+{% endblock %}
+

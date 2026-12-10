@@ -1,0 +1,5 @@
+<div class="card">
+  <h3>{{ course.title }}</h3>
+  {% if course.price == 0 %}免费
+  {% else %}¥ {{ course.price|floatformat:2 }}{% endif %}
+</div>

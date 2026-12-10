@@ -4,6 +4,7 @@ from . import views
 app_name = 'studio'
 urlpatterns = [
     path('', views.index, name='index'),
-    path('courses/', views.courses),
-    path('about/', views.about),
+    path('courses/', views.courses_list, name='course_list'),
+    path('courses/<int:id>/', views.courses_detail, name='course_detail'),
+    path('about/', views.about, name='about'),
 ]

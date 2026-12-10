@@ -1,0 +1,18 @@
+{% extends 'studio/base.html' %}
+{% block content %}
+<table>
+  {% for course in courses %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+    <td><a href="{% url 'studio:course_detail' course.id %}">
+      {{ course.title }}</a></td>
+    <td>{% if course.price == 0 %}免费
+      {% else %}¥ {{ course.price|floatformat:2 }}{% endif %}</td>
+    <td>{% if course.status %}<span class="tag">已上架</span>
+      {% else %}<span class="tag">未上架</span>{% endif %}</td>
+    <td>{{ course.create_time|date:"Y-m-d" }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
+

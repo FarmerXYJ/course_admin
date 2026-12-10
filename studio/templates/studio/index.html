@@ -1,1 +1,11 @@
-<p>{{teacher_name}}的工作台</p>
+{% extends 'studio/base.html' %}
+{% load studio_extras %}
+{% block content %}
+  <div class="cards">
+    <div>课程数 <b>{{ courses|length }}</b></div>
+    <div>学员总数 <b>{{ total_students|wan }}</b></div>
+  </div>
+  {% for course in courses %}
+    {% include 'studio/_course_card.html' %}
+  {% endfor %}
+{% endblock %}

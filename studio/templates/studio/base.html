@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}讲师工作台{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'studio/studio.css' %}">
+</head>
+<body>
+  <header>
+    <a href="{% url 'studio:index' %}">
+      <img src="{% static 'studio/logo.png' %}" alt="讲师工作台"></a>
+    {{ current_teacher.name }}（{{ current_teacher.title }}）
+  </header>
+  {% include 'studio/_menu.html' %}
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>
+
