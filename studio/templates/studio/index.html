@@ -4,6 +4,7 @@
   <div class="cards">
     <div>课程数 <b>{{ courses|length }}</b></div>
     <div>学员总数 <b>{{ total_students|wan }}</b></div>
+    <div>讲师总数 <b>{{ teacher_count }}</b></div>
   </div>
   {% for course in courses %}
     {% include 'studio/_course_card.html' %}
