@@ -40,3 +40,27 @@ class Category(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class Course(models.Model):
+    class Level(models.IntegerChoices):
+        BEGINNER=(1,'初级')
+        MIDDLE=(2,'中级')
+        ADVANCED=(3,'高级')
+
+    class Status(models.IntegerChoices):
+        OFF=(0,'下架')
+        ON=(1,'上架')
+
+    title = models.CharField('标题',max_length=100)
+    subtitle=models.CharField('副标题',max_length=200,blank=True)
+    intro=models.TextField('简介',blank=True)
+    teacher=models.ForeignKey(Teacher,on_delete=models.PROTECT,verbose_name='讲师')
+    category=models.ForeignKey(Category,on_delete=models.PROTECT,verbose_name='分类')
+    price=models.DecimalField('价格',max_digits=10,decimal_places=2,default=0)
+    level=models.IntegerField('难度',choices=Level.choices,default=Level.BEGINNER)
+    status=models.IntegerField('状态',choices=Status.choices,default=Status.OFF)
+    students_count=models.PositiveBigIntegerField('学习人数',default=0)
+    create_time=models.DateTimeField('创建时间',auto_now_add=True)
+    update_time=models.DateTimeField('修改时间',auto_now=True)
+
