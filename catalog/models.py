@@ -64,3 +64,11 @@ class Course(models.Model):
     create_time=models.DateTimeField('创建时间',auto_now_add=True)
     update_time=models.DateTimeField('修改时间',auto_now=True)
 
+    class Meta:
+        db_table='course'
+        ordering=['id']
+        verbose_name='课程'
+        verbose_name_plural='课程'
+
+    def __str__(self):
+        return self.title
