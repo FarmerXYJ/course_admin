@@ -1,5 +1,5 @@
 from django import get_version
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from django.http import HttpResponse
 from django.db.models import Q
 from django.core.paginator import Paginator
@@ -44,3 +44,8 @@ def teacher_list(request):
     return render(request, 'studio/teacher_list.html',{
         'page_obj':page_obj, 'name':name, 'title':title, 'titles':Teacher.Title.choices
     })
+
+
+def teacher_detail(request,id):
+    teacher=get_object_or_404(Teacher,pk=id)
+    return render(request,'studio/teacher_detail.html',{'teacher':teacher})

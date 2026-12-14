@@ -1,0 +1,7 @@
+{% extends 'studio/base.html' %}
+{% block title %}{{ teacher.name }} · {% block super %}{% endblock %}{% endblock %}
+{% block content %}
+  <h2>{{ teacher.name }}</h2>
+  <p>职称： {{teacher.title}}</p>
+
+{% endblock %}
