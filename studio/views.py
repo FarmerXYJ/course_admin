@@ -17,6 +17,17 @@ def index(request):
         {"courses":COURSES, 'total_students':total,
         'teacher_count':Teacher.objects.count()})
 
+def calc(request):
+    try:
+        a=request.GET.get('a')
+        a=int(a)
+        b=request.GET.get('b')
+        b=int(b)
+    except:
+        return HttpResponse('参数不对')
+    return HttpResponse(f'a={a},b={b},a+b={a+b}')
+    
+
 def courses_list(request):
     return render(request, 'studio/courses.html',
         {'courses':COURSES})
