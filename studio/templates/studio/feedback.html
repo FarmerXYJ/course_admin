@@ -1,0 +1,10 @@
+{% extends 'studio/base.html' %}
+
+{% block content %}
+<h1>讲师反馈</h1>
+<form method="post">
+    {% csrf_token %}
+    {{form}}
+    <button type="submit">提交</button>
+</form>
+{% endblock %}

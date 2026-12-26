@@ -7,7 +7,7 @@ from django.core.paginator import Paginator
 from catalog.models import Teacher
 
 from .fake import COURSES
-
+from .forms import FeedbackForm,CourseSearchForm
 
 # Create your views here.
 
@@ -60,3 +60,25 @@ def teacher_list(request):
 def teacher_detail(request,id):
     teacher=get_object_or_404(Teacher,pk=id)
     return render(request,'studio/teacher_detail.html',{'teacher':teacher})
+
+
+def feedback(request):
+    form=FeedbackForm()
+    return render(request,'studio/feedback.html',{'form':form})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

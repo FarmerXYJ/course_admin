@@ -4,7 +4,12 @@ from django.utils.decorators import method_decorator
 from django.views import View
 from django.views.decorators.csrf import csrf_exempt
 
+from .fake import COURSES
+
 # Create your views here.
+
+# JsonResponse 的输出参数：中文不转义成 \uXXXX
+CN = {'ensure_ascii': False}
 
 def hello(request):
     return HttpResponse('你好，这是Django课程平台')
