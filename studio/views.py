@@ -63,7 +63,13 @@ def teacher_detail(request,id):
 
 
 def feedback(request):
-    form=FeedbackForm()
+    if request.method == 'POST':
+        form=FeedbackForm(request.POST)
+        if form.is_valid():
+            print(form.cleaned_data)
+            return HttpResponse('已收到反馈')
+    else:
+        form=FeedbackForm()    
     return render(request,'studio/feedback.html',{'form':form})
 
 
